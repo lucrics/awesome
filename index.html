@@ -151,7 +151,7 @@
     <div class="top">
       <div class="badge">
         <span class="dot"></span>
-        <span>动态欢迎页</span>
+        <!-- <span>动态欢迎页</span> -->
       </div>
       <div id="weekday" class="loading">正在加载日期...</div>
     </div>
@@ -298,7 +298,7 @@
 
         document.getElementById("city").textContent = cityName;
         document.getElementById("ip").textContent = `IP: ${ipText}`;
-        document.getElementById("title").textContent = `${cityName}，欢迎访问`;
+        document.getElementById("title").textContent = `Welcome`;
 
         if (typeof lat === "number" && typeof lon === "number") {
           const weatherData = await getWeather(lat, lon);
