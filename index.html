@@ -195,7 +195,7 @@
       "希望你今天有好消息，也有好心情。",
       "不管今天多忙，记得给自己一点从容。",
       "愿此刻的你，所见皆温柔，所行皆坦途。",
-      "欢迎访问，愿今天比昨天更接近你想要的生活。"
+      "愿今天比昨天更接近你想要的生活。"
     ];
 
     const weatherCodeMap = {
@@ -298,7 +298,7 @@
 
         document.getElementById("city").textContent = cityName;
         document.getElementById("ip").textContent = `IP: ${ipText}`;
-        document.getElementById("title").textContent = `Welcome`;
+        // document.getElementById("title").textContent = `Welcome`;
 
         if (typeof lat === "number" && typeof lon === "number") {
           const weatherData = await getWeather(lat, lon);
