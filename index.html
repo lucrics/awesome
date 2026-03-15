@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --sub: #6b7280;
+      --line: #e5e7eb;
+      --accent: #2563eb;
+      --ok: #16a34a;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                   "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+                   "Noto Sans CJK SC", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, #eef4ff 0%, transparent 35%),
+        radial-gradient(circle at bottom right, #f3f8ff 0%, transparent 30%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 760px;
+      background: var(--card);
+      border: 1px solid rgba(229, 231, 235, 0.8);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px 28px;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .greeting {
+      margin: 0;
+      font-size: 17px;
+      color: var(--sub);
+      line-height: 1.7;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .item {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 16px;
+      background: #fcfdff;
+      min-height: 130px;
+    }
+
+    .label {
+      font-size: 13px;
+      color: var(--sub);
+      margin-bottom: 12px;
+    }
+
+    .value {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .subvalue {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--sub);
+      line-height: 1.6;
+    }
+
+    .footer {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--line);
+      font-size: 13px;
+      color: var(--sub);
+      line-height: 1.7;
+    }
+
+    .loading {
+      color: var(--sub);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 720px) {
+      .card { padding: 24px 18px; }
+      .grid { grid-template-columns: 1fr; }
+      .item { min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="top">
+      <div class="badge">
+        <span class="dot"></span>
+        <span>动态欢迎页</span>
+      </div>
+      <div id="weekday" class="loading">正在加载日期...</div>
+    </div>
+
+    <section>
+      <h1 id="title">你好，欢迎访问</h1>
+      <p class="greeting" id="greeting">正在为你准备今天的问候...</p>
+    </section>
+
+    <section class="grid">
+      <div class="item">
+        <div class="label">当前时间</div>
+        <div class="value" id="time">--:--:--</div>
+        <div class="subvalue" id="date">----/--/--</div>
+      </div>
+
+      <div class="item">
+        <div class="label">访问来源</div>
+        <div class="value" id="city">定位中...</div>
+        <div class="subvalue" id="ip">IP: --</div>
+      </div>
+
+      <div class="item">
+        <div class="label">当前天气</div>
+        <div class="value" id="weather">获取中...</div>
+        <div class="subvalue" id="weatherDesc">请稍候</div>
+      </div>
+    </section>
+
+    <div class="footer">
+      有朋自远方来，不亦乐乎。
+    </div>
+  </main>
+
+  <script>
+    const greetings = [
+      "愿你今天一切顺利，心情像天气一样明朗。",
+      "欢迎来到这里，祝你此刻拥有一点轻松和好运。",
+      "新的时间，新的开始，愿你今天收获满满。",
+      "见字如面，愿你忙而不乱，稳稳向前。",
+      "希望你今天有好消息，也有好心情。",
+      "不管今天多忙，记得给自己一点从容。",
+      "愿此刻的你，所见皆温柔，所行皆坦途。",
+      "欢迎访问，愿今天比昨天更接近你想要的生活。"
+    ];
+
+    const weatherCodeMap = {
+      0: "晴",
+      1: "大致晴朗",
+      2: "局部多云",
+      3: "阴",
+      45: "雾",
+      48: "冻雾",
+      51: "毛毛雨",
+      53: "中等毛毛雨",
+      55: "强毛毛雨",
+      56: "冻毛毛雨",
+      57: "强冻毛毛雨",
+      61: "小雨",
+      63: "中雨",
+      65: "大雨",
+      66: "冻雨",
+      67: "强冻雨",
+      71: "小雪",
+      73: "中雪",
+      75: "大雪",
+      77: "雪粒",
+      80: "小阵雨",
+      81: "中阵雨",
+      82: "强阵雨",
+      85: "小阵雪",
+      86: "强阵雪",
+      95: "雷暴",
+      96: "雷暴伴小冰雹",
+      99: "雷暴伴强冰雹"
+    };
+
+    function randomGreeting() {
+      const index = Math.floor(Math.random() * greetings.length);
+      return greetings[index];
+    }
+
+    function updateClock() {
+      const now = new Date();
+
+      const timeText = now.toLocaleTimeString("zh-CN", {
+        hour12: false
+      });
+
+      const dateText = now.toLocaleDateString("zh-CN", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      });
+
+      const weekdayText = now.toLocaleDateString("zh-CN", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+
+      document.getElementById("time").textContent = timeText;
+      document.getElementById("date").textContent = dateText;
+      document.getElementById("weekday").textContent = weekdayText;
+    }
+
+    async function getLocation() {
+      // 免费 IP 定位
+      const res = await fetch("https://free.freeipapi.com/api/json/");
+      if (!res.ok) throw new Error("定位接口请求失败");
+      return await res.json();
+    }
+
+    async function getWeather(lat, lon) {
+      // 免费天气接口：Open-Meteo 当前天气
+      const url =
+        `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto`;
+
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("天气接口请求失败");
+      return await res.json();
+    }
+
+    async function init() {
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      document.getElementById("greeting").textContent = randomGreeting();
+
+      try {
+        const loc = await getLocation();
+
+        const cityName =
+          loc.cityName ||
+          loc.city ||
+          loc.regionName ||
+          loc.countryName ||
+          "未知位置";
+
+        const ipText = loc.ipAddress || loc.ip || "--";
+        const lat = loc.latitude;
+        const lon = loc.longitude;
+
+        document.getElementById("city").textContent = cityName;
+        document.getElementById("ip").textContent = `IP: ${ipText}`;
+        document.getElementById("title").textContent = `${cityName}，欢迎访问`;
+
+        if (typeof lat === "number" && typeof lon === "number") {
+          const weatherData = await getWeather(lat, lon);
+          const current = weatherData.current || {};
+
+          const temp = current.temperature_2m;
+          const feelsLike = current.apparent_temperature;
+          const code = current.weather_code;
+          const wind = current.wind_speed_10m;
+
+          const weatherText = weatherCodeMap[code] || "天气未知";
+          document.getElementById("weather").textContent =
+            typeof temp === "number" ? `${temp}°C` : weatherText;
+
+          document.getElementById("weatherDesc").textContent =
+            `${weatherText} · 体感 ${typeof feelsLike === "number" ? feelsLike + "°C" : "--"} · 风速 ${typeof wind === "number" ? wind + " km/h" : "--"}`;
+        } else {
+          document.getElementById("weather").textContent = "无法获取";
+          document.getElementById("weatherDesc").textContent = "未取得经纬度信息";
+        }
+      } catch (err) {
+        console.error(err);
+        document.getElementById("city").textContent = "定位失败";
+        document.getElementById("ip").textContent = "IP: 无法获取";
+        document.getElementById("weather").textContent = "天气获取失败";
+        document.getElementById("weatherDesc").textContent = "请检查外网连通性或接口可用性";
+        document.getElementById("title").textContent = "你好，欢迎访问";
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
